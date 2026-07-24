@@ -1,13 +1,13 @@
 <template>
   <div class="q-pa-md">
     <div class="q-gutter-y-md column" style="max-width: 300px">
-      <q-input color="purple-12" v-model="text" label="Label">
+      <q-input color="teal" v-model="text" label="Label">
         <template v-slot:prepend>
           <q-icon name="event" />
         </template>
       </q-input>
 
-      <q-input color="teal" filled v-model="text" label="Label">
+      <q-input color="purple-12" filled v-model="text" label="Label">
         <template v-slot:prepend>
           <q-icon name="event" />
         </template>
@@ -64,43 +64,6 @@
         <template v-slot:hint> Field hint </template>
       </q-input>
     </div>
-  </div>
-  <div class="q-pa-md" style="max-width: 400px">
-    <q-form @submit="onSubmit" @reset="onReset" class="q-gutter-md">
-      <q-input
-        filled
-        v-model="name"
-        label="ชื่อ-สกุล *"
-        hint="ชื่อและนามสกุล"
-        lazy-rules
-        :rules="[val => (val && val.length > 0) || 'กรุณาพิมพ์ชื่อ']"
-      />
-
-      <q-input
-        filled
-        type="number"
-        v-model="age"
-        label="อายุ *"
-        lazy-rules
-        :rules="[
-          val => (val !== null && val !== '') || 'กรุณาใส่อายุ',
-          val => (val > 0 && val < 100) || 'กรุณาใส่อายุจริง'
-        ]"
-      />
-
-      <q-toggle v-model="accept" label="ยอมรับ" />
-
-      <div>
-        <q-btn label="ยอมรับ" type="submit" color="primary" />
-        <q-btn
-          label="ยกเลิก"
-          type="reset"
-          color="primary"
-          flat
-          class="q-ml-sm"
-        />
-      </div>
-    </q-form>
   </div>
 </template>
 
